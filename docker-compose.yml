@@ -1,9 +1,6 @@
 services:
   chronoframe:
-    image: 
-hoshinosuzumi/chronoframe
-:
-1.2.0
+    image: hoshinosuzumi/chronoframe:1.2.0
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
