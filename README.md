@@ -1,6 +1,6 @@
 # ChronoFrame for TerraMaster TOS
 
-TOS 应用仓库说明：ChronoFrame 的容器化部署与应用中心打包准备。
+ChronoFrame  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
@@ -22,10 +22,10 @@ ChronoFrame 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name chronoframe --restart unless-stopped -e TZ=Asia/Shanghai hoshinosuzumi/chronoframe:1.2.0
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方部署使用容器端口 3000 和 `/app/data` SQLite/照片数据目录。本 TOS 包映射宿主机 10061，并通过环境变量注入初始管理员和会话密钥，数据持久化到 `./data`。
 
 ## 配置与数据
 
@@ -39,7 +39,6 @@ docker run -d --name chronoframe --restart unless-stopped -e TZ=Asia/Shanghai ho
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 ChronoFrame 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
